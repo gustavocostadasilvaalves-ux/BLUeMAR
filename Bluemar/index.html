@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Bluemar 🦐</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1 class="titulo-bluemar">BLUeMAR 🦐</h1>
+    <nav>
+        <a href="#cardapio">Cardápio</a>
+        <a href="#contato">Contato</a>
+    </nav>
+</header>
+
+<section class="banner">
+    <h2>Bem-vindo ao BLUeMAR!</h2>
+    <p>Os melhores frutos do mar da região</p>
+</section>
+
+<section class="sobre-nos" style="padding: 20px; text-align: center; background-color: #023e8a;">
+    <h2 style="font-size: 2em; color: #001845;">Um pouco sobre nós</h2>
+    <p style="font-size: 1.1em; color: #000; font-weight: bold;">
+    No BLUeMAR, nós celebramos os melhores frutos do mar da região. Fundado em 2026 por apaixonados pela culinária (Gustavo, Bruna, Henry, Sophia, Júlia, Iasmin), o restaurante é um ponto de encontro para quem busca qualidade, sabor e tradição. Cada prato é preparado com ingredientes frescos, garantindo uma experiência inesquecível.
+</p>
+</section>
+
+<section id="cardapio" class="cardapio">
+    <h2>CARDÁPIO:</h2>
+
+<!-- Carrinho Flutuante -->
+<div id="carrinhoFlutuante" style="
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 300px;
+    background-color: #f0f8ff;
+    border: 2px solid #0077b6;
+    border-radius: 10px;
+    padding: 10px;
+    z-index: 1000;
+">
+    <h3 style="color:#0077b6; text-align:center;">Carrinho</h3>
+    <div id="itensCarrinho"></div>
+    <p>Total: R$ <span id="totalCarrinho">0.00</span></p>
+    <button onclick="mostrarPagamentos()" style="
+        width: 100%;
+        padding: 5px;
+        background-color:#0077b6;
+        color:white;
+        border:none;
+        border-radius:5px;
+        cursor:pointer;
+    ">Finalizar Pedido</button>
+
+    <!-- Seção de Formas de Pagamento (oculta inicialmente) -->
+    <div id="formasPagamento" style="display:none; margin-top: 15px;">
+        <h4 style="color:#0077b6; text-align:center;">Escolha a forma de pagamento</h4>
+        <form style="display: flex; flex-direction: column; gap: 10px;">
+            <label>
+                <input type="radio" name="pagamento" value="Pix" required> Pix
+            </label>
+            <label>
+                <input type="radio" name="pagamento" value="Cartão" required> Cartão de Crédito
+            </label>
+            <label>
+                <input type="radio" name="pagamento" value="Boleto" required> Boleto Bancário
+            </label>
+            <button type="button" onclick="confirmarPagamento()" style="
+                width: 100%;
+                padding: 5px;
+                background-color:#0077b6;
+                color:white;
+                border:none;
+                border-radius:5px;
+                cursor:pointer;
+            ">Confirmar Pagamento</button>
+        </form>
+    </div>
+</div>
+
+<script>
+let carrinho = [];
+
+function adicionarAoCarrinho(nome, preco) {
+    const itemExistente = carrinho.find(item => item.nome === nome);
+    if (itemExistente) {
+        itemExistente.quantidade++;
+    } else {
+        carrinho.push({ nome, preco, quantidade: 1 });
+    }
+    atualizarCarrinho();
+}
+
+function atualizarCarrinho() {
+    const container = document.getElementById('itensCarrinho');
+    container.innerHTML = '';
+    let total = 0;
+    
+    carrinho.forEach((item, index) => {
+        const itemDiv = document.createElement('div');
+        itemDiv.style.display = 'flex';
+        itemDiv.style.justifyContent = 'space-between';
+        itemDiv.style.marginBottom = '5px';
+        
+        itemDiv.innerHTML = `
+            <span>${item.nome} x${item.quantidade}</span>
+            <span>R$ ${(item.preco * item.quantidade).toFixed(2)}</span>
+            <button onclick="removerItem(${index})" style="color:red; border:none; background:none; cursor:pointer;">✖</button>
+        `;
+        container.appendChild(itemDiv);
+        total += item.preco * item.quantidade;
+    });
+
+    document.getElementById('totalCarrinho').textContent = total.toFixed(2);
+}
+
+function removerItem(index) {
+    carrinho.splice(index, 1);
+    atualizarCarrinho();
+}
+
+function mostrarPagamentos() {
+    document.getElementById('formasPagamento').style.display = 'block';
+}
+
+function confirmarPagamento() {
+    alert("Pagamento confirmado! Obrigado pela compra.");
+    carrinho = [];
+    atualizarCarrinho();
+    document.getElementById('formasPagamento').style.display = 'none';
+}
+</script>
+
+    <div class="cards-container">
+
+    <div class="item">
+        <img src="img/camarao.jpg" alt="Camarão Grelhado - 1 Porção">
+        <h3>Camarão Grelhado - 1 Porção</h3>
+        <div class="preco-botao">
+            <p>R$ 45,00</p>
+            <button onclick="adicionarAoCarrinho('Camarão Grelhado', 45)">Adicionar ao carrinho</button>
+        </div>
+    </div>
+
+    <div class="item">
+        <img src="img/lagosta.jpg" alt="Lagosta - 1 Porção">
+        <h3>Lagosta - 1 Porção</h3>
+        <div class="preco-botao">
+            <p>R$ 80,00</p>
+            <button onclick="adicionarAoCarrinho('Lagosta', 80)">Adicionar ao carrinho</button>
+        </div>
+    </div>
+
+    <div class="item">
+        <img src="img/peixe.jpg" alt="Peixe Frito (Salmão) - 1 Porção">
+        <h3>Peixe Frito (Salmão) - 1 Porção</h3>
+        <div class="preco-botao">
+            <p>R$ 50,00</p>
+            <button onclick="adicionarAoCarrinho('Peixe Frito (Salmão)', 50)">Adicionar ao carrinho</button>
+        </div>
+    </div>
+
+<div class="item">
+        <img src="img/sushi.jpg" alt="Sushi - 1 Porção">
+        <h3>Sushi - 1 Porção</h3>
+        <div class="preco-botao">
+            <p>R$ 45,00</p>
+            <button onclick="adicionarAoCarrinho('Sushi 1 Porção', 45)">Adicionar ao carrinho</button>
+        </div>
+    </div>
+
+<div class="item">
+        <img src="img/temaki.jpg" alt="Temaki 2 - Unidades">
+        <h3>Temaki - 2 Unidades</h3>
+        <div class="preco-botao">
+            <p>R$ 35,00</p>
+            <button onclick="adicionarAoCarrinho('Temaki 2 Unidades', 35)">Adicionar ao carrinho</button>
+        </div>
+    </div>
+
+
+    <div class="item">
+        <img src="img/polvo.jpg" alt="Polvo na Pressão - 1 Porção">
+        <h3>Polvo na Pressão - 1 Porção</h3>
+        <div class="preco-botao">
+            <p>R$ 90,00</p>
+            <button onclick="adicionarAoCarrinho('Polvo na Pressão', 90)">Adicionar ao carrinho</button>
+        </div>
+    </div>
+
+    <div class="item">
+        <img src="img/risoto.jpg" alt="Risoto com Frutos do Mar - 1 Porção">
+        <h3>Risoto com Frutos do Mar - 1 Porção</h3>
+        <div class="preco-botao">
+            <p>R$ 75,00</p>
+            <button onclick="adicionarAoCarrinho('Risoto com Frutos do Mar', 75)">Adicionar ao carrinho</button>
+        </div>
+    </div>
+
+<div class="item">
+        <img src="img/batata.jpg" alt="Batata com Cheddar e Bacon">
+        <h3>Batata com Cheddar e Bacon</h3>
+        <div class="preco-botao">
+            <p>R$ 35,00</p>
+            <button onclick="adicionarAoCarrinho('Batata com Cheddar e Bacon', 35)">Adicionar ao carrinho</button>
+        </div>
+    </div>
+
+ <div class="item">
+        <img src="img/soda.jpg" alt="Soda - 250ml">
+        <h3>Soda - 250ml</h3>
+        <div class="preco-botao">
+            <p>R$ 15,00</p>
+            <button onclick="adicionarAoCarrinho('Soda', 15)">Adicionar ao carrinho</button>
+        </div>
+    </div>
+
+ <div class="item">
+        <img src="img/cocacola.jpg" alt="Cola-Cola - 500ml">
+        <h3>Coca-Cola - 500ml</h3>
+        <div class="preco-botao">
+            <p>R$ 7,00</p>
+            <button onclick="adicionarAoCarrinho('Coca-Cola', 7)">Adicionar ao carrinho</button>
+        </div>
+    </div>
+
+ <div class="item">
+        <img src="img/gin.jpg" alt="Gin de Melância - 150ml">
+        <h3>Gin de Melância - 150ml</h3>
+        <div class="preco-botao">
+            <p>R$ 15,00</p>
+            <button onclick="adicionarAoCarrinho('Gin de Melância', 15)">Adicionar ao carrinho</button>
+        </div>
+    </div>
+
+<div class="item">
+        <img src="img/suco.jpg" alt="Suco de Melância e Laranja">
+        <h3>Suco de Melância e Laranja - 600ml</h3>
+        <div class="preco-botao">
+            <p>R$ 10,00</p>
+            <button onclick="adicionarAoCarrinho('Suco de Melância e Laranja', 10)">Adicionar ao carrinho</button>
+        </div>
+    </div>
+
+<div class="item">
+        <img src="img/agua.jpg" alt="Água - 500ml">
+        <h3>Água - 500ml</h3>
+        <div class="preco-botao">
+            <p>R$ 5,00</p>
+            <button onclick="adicionarAoCarrinho('Água', 5)">Adicionar ao carrinho</button>
+        </div>
+    </div>
+
+
+
+    </div>
+</section>
+
+</section>
+
+<footer>
+    <p>© 2026 BLUeMAR 🦐</p>
+</footer>
+
+
+</body>
+</html>
+
+<script>
+let carrinho = [];
+let total = 0;
+
+function adicionarAoCarrinho(nome, preco) {
+    carrinho.push({nome, preco});
+    total += preco;
+
+    const lista = document.getElementById('itens-carrinho');
+    lista.innerHTML = '';
+    carrinho.forEach(item => {
+        const li = document.createElement('li');
+        li.textContent = `${item.nome} - R$ ${item.preco}`;
+        lista.appendChild(li);
+    });
+
+    document.getElementById('total').textContent = total;
+}
+</script>
+
+<section id="contato" style="padding: 20px; text-align: center; background-color: #f0f0f0;">
+    <h2 style="color: #003355;">Contato</h2>
+
+    <p style="font-size: 1.1em; color: #000;">
+        📞 WhatsApp: (11) 98581-3502
+    </p>
+
+    <p style="font-size: 1.1em; color: #000;">
+        📍 Endereço: Esola Estadual Leopoldo Santana Professor - São Paulo, SP
+    </p>
+</section>

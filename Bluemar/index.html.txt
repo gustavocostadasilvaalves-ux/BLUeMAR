@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Bluemar 🦐</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Bluemar 🦐</h1>
+    <nav>
+        <a href="#">Início</a>
+        <a href="#">Cardápio</a>
+        <a href="#">Contato</a>
+    </nav>
+</header>
+
+<section class="banner">
+    <h2>Bem-vindo ao Bluemar</h2>
+    <p>Os melhores frutos do mar da região</p>
+</section>
+
+<section class="cardapio">
+    <h2>Cardápio</h2>
+
+    <div class="item">
+        <h3>Camarão Grelhado</h3>
+        <p>R$ 45,00</p>
+    </div>
+
+    <div class="item">
+        <h3>Peixe Frito</h3>
+        <p>R$ 35,00</p>
+    </div>
+
+</section>
+
+<footer>
+    <p>© 2026 Bluemar 🦐</p>
+</footer>
+
+
+</body>
+</html>
